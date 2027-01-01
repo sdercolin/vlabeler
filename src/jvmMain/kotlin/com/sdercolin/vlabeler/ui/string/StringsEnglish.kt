@@ -30,6 +30,7 @@ fun Strings.en(): String = when (this) {
     MenuFileReloadLabelFileAllModules -> "From Output Files of All Subprojects..."
     MenuFileReloadLabelFileAllModulesWithoutConfirmation ->
         "From Output Files of All Subprojects (without confirmation)"
+    MenuFileReloadProjectStructure -> "Reload Project Structure..."
     MenuFileExport -> "Export Label File..."
     MenuFileExportOverwrite -> "Export Label File Overwriting"
     MenuFileExportOverwriteAll -> "Export All Label Files Overwriting"
@@ -845,6 +846,15 @@ fun Strings.en(): String = when (this) {
     FileNameNormalizerHandleFileSuccess -> "Successfully converted the file content."
     FileNameNormalizerHandleFileNoChange -> "No conversion needed for the file content."
     ReloadLabelDialogTitle -> "Reload Label File"
+    ReloadProjectStructureDialogTitle -> "Reload Project Structure"
+    ReloadProjectStructureDialogNotice ->
+        "The labeler rebuilds the subproject list from the current files. " +
+            "Contents of existing subprojects are not changed."
+    ReloadProjectStructureDialogNoChanges -> "The project structure is already up to date."
+    ReloadProjectStructureDialogAdded -> "New subprojects (%d)"
+    ReloadProjectStructureDialogPathChanged -> "Subprojects with changed paths (%d)"
+    ReloadProjectStructureDialogMissing -> "Subprojects no longer found (%d)"
+    ReloadProjectStructureDialogMissingNotice -> "These subprojects are kept unless checked for removal."
     ReloadLabelDialogModuleNameTemplate -> "Subproject: %s"
     ReloadLabelDialogShowUnchanged -> "Show unchanged"
     ReloadLabelDialogNotice ->

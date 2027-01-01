@@ -97,6 +97,7 @@ data class SampleInfo(
             hasFundamental != appHasFundamental ||
             algorithmVersion != WAVE_LOADING_ALGORITHM_VERSION ||
             !getFile(project).exists() ||
+            project.rootSampleDirectory.resolve(file).normalize() != sampleFile.absoluteFile.normalize() ||
             lastModified != sampleFile.lastModified() ||
             ((convertedFile != null) != shouldHaveConvertedFile) ||
             (convertedFile != null && !project.rootSampleDirectory.resolve(convertedFile).exists())

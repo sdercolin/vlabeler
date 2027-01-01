@@ -18,3 +18,13 @@ title: Creating a project
 
 There are more settings folded as `Advanced settings`, or provided by the labelers/plugins, please check them out if
 you need more customization.
+
+## Updating the project structure
+
+If you add sample folders after creating a project (e.g. a new pitch folder of an UTAU voicebank), use
+`File` > `Reload Project Structure...` to let the labeler rebuild the subproject list from the current files. This is
+available for labelers that construct subprojects, such as the UTAU singer labeler.
+
+- New subprojects are added in the same way as when the project was created
+- Existing subprojects keep their contents; only their sample directory and label file paths are updated if changed
+- Subprojects that are no longer found are kept, unless you check them for removal in the confirmation dialog

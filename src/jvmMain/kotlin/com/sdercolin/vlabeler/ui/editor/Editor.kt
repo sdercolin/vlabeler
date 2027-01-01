@@ -65,7 +65,11 @@ fun Editor(state: EditorState, appState: AppState) {
     DisposableEffect(state) {
         onDispose { state.clear() }
     }
-    LaunchedEffect(appState.appConf.autoReload.behavior, state.project.currentModule.name) {
+    LaunchedEffect(
+        appState.appConf.autoReload.behavior,
+        state.project.currentModule.name,
+        state.project.currentModule.rawFilePath,
+    ) {
         appState.autoReloadLabel(
             behavior = appState.appConf.autoReload.behavior,
             moduleName = state.project.currentModule.name,

@@ -157,6 +157,25 @@ class SampleInfoRepositoryTest {
     }
 
     @Test
+    fun testMemoryCacheEvictedWhenSampleFileMovesWithSameTimestamp() {
+        val project = createProject()
+        SampleInfoRepository.init(project)
+        val info = load(project)
+
+        val original = project.rootSampleDirectory.resolve("_a_ka.wav")
+        val copied = project.rootSampleDirectory.resolve("moved/_a_ka.wav")
+        original.copyTo(copied)
+        copied.setLastModified(original.lastModified())
+
+        val reloaded = runBlocking {
+            SampleInfoRepository.load(project, copied, moduleName = "", appConf = AppConf()).getOrThrow()
+        }
+
+        assertNotSame(info, reloaded)
+        assertEquals("moved/_a_ka.wav", reloaded.file.replace(File.separatorChar, '/'))
+    }
+
+    @Test
     fun testFileCacheEvictedOnAlgorithmVersionMismatch() {
         val project = createProject()
         SampleInfoRepository.init(project)
