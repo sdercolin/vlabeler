@@ -76,6 +76,14 @@ fun Editor(state: EditorState, appState: AppState) {
         )
     }
 
+    DisposableEffect(
+        appState.appConf.autoReload.watchNewSamples,
+        state.project.modules.map { it.getSampleDirectory(state.project) },
+    ) {
+        appState.startWatchingNewSamples()
+        onDispose { appState.stopWatchingNewSamples() }
+    }
+
     val labelerFocusRequester = remember { FocusRequester() }
 
     val labelerBox = @Composable {

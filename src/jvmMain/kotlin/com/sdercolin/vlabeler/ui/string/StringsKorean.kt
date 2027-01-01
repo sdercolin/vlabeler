@@ -826,6 +826,13 @@ fun Strings.ko(): String? = when (this) {
     ReloadProjectStructureDialogPathChanged -> "경로가 변경된 하위 프로젝트 (%d)"
     ReloadProjectStructureDialogMissing -> "더 이상 찾을 수 없는 하위 프로젝트 (%d)"
     ReloadProjectStructureDialogMissingNotice -> "이 하위 프로젝트들은 체크하지 않으면 유지됩니다."
+    NewSamplesDialogTitle -> "새 샘플 파일이 감지되었습니다"
+    NewSamplesDialogGroupTitle -> "%s (%d)"
+    NewSamplesDialogCreateDefaultEntries -> "기본 엔트리 생성"
+    NewSamplesDialogIgnore -> "무시"
+    NewSamplesDialogIgnoreInSession -> "무시 (재시작 전까지 묻지 않음)"
+    PreferencesAutoReloadWatchNewSamples -> "새 샘플 파일 감지"
+    PreferencesAutoReloadWatchNewSamplesDescription -> "열린 프로젝트의 샘플 디렉터리에 새 샘플 파일이 추가되면 어떻게 처리할지 묻습니다."
     ReloadLabelDialogModuleNameTemplate -> "하위 프로젝트: %s"
     ReloadLabelDialogShowUnchanged -> "변경되지 않은 상태로 표시"
     ReloadLabelDialogNotice ->

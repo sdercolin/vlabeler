@@ -1196,6 +1196,13 @@ object PreferencesPages {
                         update = { copy(behavior = it) },
                         options = AppConf.AutoReload.Behavior.entries.toTypedArray(),
                     )
+                    switch(
+                        title = Strings.PreferencesAutoReloadWatchNewSamples,
+                        description = Strings.PreferencesAutoReloadWatchNewSamplesDescription,
+                        defaultValue = AppConf.AutoReload.DEFAULT_WATCH_NEW_SAMPLES,
+                        select = { it.watchNewSamples },
+                        update = { copy(watchNewSamples = it) },
+                    )
                 }
             }
     }

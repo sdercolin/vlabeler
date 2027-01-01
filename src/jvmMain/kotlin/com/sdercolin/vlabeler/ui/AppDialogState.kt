@@ -6,8 +6,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.sdercolin.vlabeler.env.Log
+import com.sdercolin.vlabeler.io.NewSamples
 import com.sdercolin.vlabeler.io.ProjectStructureReload
 import com.sdercolin.vlabeler.io.loadProject
+import com.sdercolin.vlabeler.io.mergedWith
 import com.sdercolin.vlabeler.model.AppConf
 import com.sdercolin.vlabeler.model.LabelerConf
 import com.sdercolin.vlabeler.model.ModuleOperationDescriptor
@@ -71,6 +73,7 @@ interface AppDialogState {
     val importEntriesDialogArgs: ImportEntriesDialogArgs?
     val reloadLabelDialogArgs: ReloadLabelDialogArgs?
     val reloadProjectStructureDialogArgs: ProjectStructureReload?
+    val newSamplesDialogArgs: List<NewSamples>?
     val macroPluginShownInDialog: MacroPluginDialogArgs?
     val macroPluginReport: LocalizedJsonString?
     val moduleOperationShownInDialog: ModuleOperationDialogArgs?
@@ -153,6 +156,8 @@ interface AppDialogState {
     fun closeReloadLabelDialog()
     fun openReloadProjectStructureDialog(reload: ProjectStructureReload)
     fun closeReloadProjectStructureDialog()
+    fun openNewSamplesDialog(newSamples: List<NewSamples>)
+    fun closeNewSamplesDialog()
     fun openFileNameNormalizerDialog()
     fun closeFileNameNormalizerDialog()
     fun openQuickEditFileDialog(quickEditArgs: Pair<LabelerConf, LabelerConf.QuickProjectBuilder>)
@@ -184,6 +189,7 @@ interface AppDialogState {
             updaterDialogContent != null ||
             importEntriesDialogArgs != null ||
             reloadProjectStructureDialogArgs != null ||
+            newSamplesDialogArgs != null ||
             macroPluginShownInDialog != null ||
             macroPluginReport != null ||
             moduleOperationShownInDialog != null ||
@@ -229,6 +235,7 @@ class AppDialogStateImpl(
     override var importEntriesDialogArgs: ImportEntriesDialogArgs? by mutableStateOf(null)
     override var reloadLabelDialogArgs: ReloadLabelDialogArgs? by mutableStateOf(null)
     override var reloadProjectStructureDialogArgs: ProjectStructureReload? by mutableStateOf(null)
+    override var newSamplesDialogArgs: List<NewSamples>? by mutableStateOf(null)
     override var macroPluginShownInDialog: MacroPluginDialogArgs? by mutableStateOf(null)
     override var macroPluginReport: LocalizedJsonString? by mutableStateOf(null)
     override var moduleOperationShownInDialog: ModuleOperationDialogArgs? by mutableStateOf(null)
@@ -627,6 +634,14 @@ class AppDialogStateImpl(
         reloadProjectStructureDialogArgs = null
     }
 
+    override fun openNewSamplesDialog(newSamples: List<NewSamples>) {
+        newSamplesDialogArgs = newSamplesDialogArgs.orEmpty().mergedWith(newSamples)
+    }
+
+    override fun closeNewSamplesDialog() {
+        newSamplesDialogArgs = null
+    }
+
     override fun openFileNameNormalizerDialog() {
         isShowingFileNameNormalizerDialog = true
     }
@@ -672,6 +687,7 @@ class AppDialogStateImpl(
         importEntriesDialogArgs = null
         reloadLabelDialogArgs = null
         reloadProjectStructureDialogArgs = null
+        newSamplesDialogArgs = null
         macroPluginShownInDialog = null
         macroPluginReport = null
         moduleOperationShownInDialog = null
