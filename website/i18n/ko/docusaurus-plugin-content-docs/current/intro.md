@@ -25,6 +25,8 @@ title: 소개
 
 - vLabeler가 처음이라면 [설치](./getting-started/installation.md)와
   [라벨러 선택하기](./getting-started/choosing-a-labeler.md)부터 시작해 보세요.
+- 하위 프로젝트, 엔트리, 원음설정 파라미터가 무엇인지 잘 모르겠다면 [개념](./category/concepts) 항목을 읽은 뒤
+  [UTAU 음원 튜토리얼](./tutorials/utau-voicebank)을 따라 전체 과정을 익혀 보세요.
 - 이미 편집 중이라면 [키보드/마우스 동작](./editor/key-actions.md)을 비롯한 에디터 항목의 페이지들에서 키보드/마우스 동작, 도구,
   엔트리 탐색에 관해 확인할 수 있어요.
 - 새로운 라벨 형식을 지원하고 싶거나 작업을 자동화하고 싶다면

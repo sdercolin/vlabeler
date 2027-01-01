@@ -30,5 +30,21 @@
   "sidebar.docs.category.Miscellaneous.link.generated-index.description": {
     "message": "应用目录、日志和应用使用数据的统计。",
     "description": "The generated-index page description for category 'Miscellaneous' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Concepts": {
+    "message": "基本概念",
+    "description": "The label for category 'Concepts' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Concepts.link.generated-index.description": {
+    "message": "vLabeler 如何组织您的工作，以及您编辑的参数到底代表什么。",
+    "description": "The generated-index page description for category 'Concepts' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Tutorials": {
+    "message": "教程",
+    "description": "The label for category 'Tutorials' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Tutorials.link.generated-index.description": {
+    "message": "完整标注任务的分步讲解。",
+    "description": "The generated-index page description for category 'Tutorials' in sidebar 'docs'"
   }
 }

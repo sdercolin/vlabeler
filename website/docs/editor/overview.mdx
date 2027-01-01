@@ -1,0 +1,56 @@
+---
+sidebar_position: 0
+title: Editor overview
+---
+
+import AnnotatedImage from '@site/src/components/AnnotatedImage';
+
+# Editor overview
+
+This is the editor with an UTAU voicebank opened by the UTAU singer labeler. The numbers are explained below.
+
+<AnnotatedImage
+  src="/img/editor/overview.webp"
+  alt="The vLabeler editor showing the entry 'a さC4' with its parameter lines, the properties panel, the toolbox and the entry list"
+  points={[
+    [15, 5.8], [37, 13.6], [56, 14.4], [36, 20.8], [15, 30], [15, 80], [53.3, 22.5],
+    [64.5, 74.4], [7, 91.5], [20, 91.5], [43, 91.5], [65.5, 91.5], [80, 6.7], [88, 50],
+  ]}
+/>
+
+## Top
+
+1. **Subproject tabs**: shown when the project has more than one [subproject](../concepts/how-vlabeler-works),
+   e.g. one per pitch folder. Click a tab to switch, or click the icon on the left to pick from a list.
+2. **Current entry**: the entry name, followed by its sample file name in parentheses.
+3. **Entry notes**: add a tag, mark the entry as done, or star it (`J`/`L`/`K`). You can filter the entry list by
+   these later. See [Set notes for entry](./key-actions#set-notes-for-entry).
+
+## Canvas
+
+4. **Timeline ruler**: time in seconds. Toggle it in **View** > **Show the Timeline Ruler**.
+5. **Waveform and parameter lines**: drag the lines to edit the entry. Which lines exist, their colors and what they
+   mean are defined by the labeler; for UTAU, see [UTAU oto parameters](../concepts/utau-oto-parameters). The
+   shaded areas at both sides are outside of the entry.
+6. **Spectrogram**: helps to find consonants and vowel onsets, which are often easier to see here than in the
+   waveform. Chart types and colors can be changed in **Settings** > **Preferences** > **Charts**.
+7. **Properties panel**: the entry's values as your target software sees them (e.g. the numbers in `oto.ini`).
+   Toggle it in **View** > **Show Properties**.
+8. **Toolbox**: switch between the Cursor, Scissors, Pan and Playback [tools](./tools). Toggle it in
+   **View** > **Show Toolbox**.
+
+## Bottom bar
+
+9. **Subproject navigation**: previous/next subproject. Click the number to jump to a subproject by name.
+10. **Sample and entry navigation**: `<<`/`>>` go to the previous/next sample, `<`/`>` to the previous/next entry.
+    Click the number to open the `Go to entry...` dialog.
+11. **Focus**: scroll the canvas to center the current entry (`F`). For labelers with connected entries, a button to
+    switch the [multi-entry editing mode](./multi-entry-editing) appears next to it.
+12. **Zoom**: `-`/`+` zoom out/in. Click the number to type a resolution.
+
+## Right side
+
+13. **Search and filters**: type to filter the entries; click the arrow for more filters.
+    See [Browsing entries](./browsing-entries).
+14. **Entry list**: all entries of the current subproject. Click an entry to go to it. Toggle it in
+    **View** > **Pin Entry List**.

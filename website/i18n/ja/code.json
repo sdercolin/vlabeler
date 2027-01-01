@@ -325,5 +325,71 @@
   "theme.tags.tagsPageTitle": {
     "message": "タグ",
     "description": "The title of the tag list page"
+  },
+  "oto.left.name": {
+    "message": "左ブランク"
+  },
+  "oto.left.short": {
+    "message": "左"
+  },
+  "oto.left.help": {
+    "message": "音声の使用を開始する位置です。これより左はすべて無視されます。"
+  },
+  "oto.ovl.name": {
+    "message": "オーバーラップ"
+  },
+  "oto.ovl.short": {
+    "message": "オ"
+  },
+  "oto.ovl.help": {
+    "message": "前のノートはこの位置までフェードアウトし、この音声へクロスフェードします。左ブランクより左（負の値）に置くと、間を空けることができます。"
+  },
+  "oto.preu.name": {
+    "message": "先行発声"
+  },
+  "oto.preu.short": {
+    "message": "先"
+  },
+  "oto.preu.help": {
+    "message": "ノートの開始位置にぴったり合わせる点で、通常は母音の始まりです。これより前の部分は拍より先に発音されます。ドラッグするとすべてのラインが一緒に動きます。Shift を押しながらドラッグすると、これだけが動きます。"
+  },
+  "oto.fixed.name": {
+    "message": "固定範囲"
+  },
+  "oto.fixed.short": {
+    "message": "子"
+  },
+  "oto.fixed.help": {
+    "message": "左ブランクからここまでの部分は引き伸ばされないので、子音が自然な長さに保たれます。"
+  },
+  "oto.right.name": {
+    "message": "右ブランク"
+  },
+  "oto.right.short": {
+    "message": "右ブランク"
+  },
+  "oto.right.help": {
+    "message": "音声の使用を終了する位置です。固定範囲と右ブランクの間の部分が、ノートの長さに合わせて引き伸ばされます。負の値で書かれ、左ブランクからの長さを表します。"
+  },
+  "oto.figure.label": {
+    "message": "インタラクティブな原音設定パラメータエディタ"
+  },
+  "oto.lane.caption": {
+    "message": "このノートが別のノートの後に続くとき、UTAU はこのように使用します："
+  },
+  "oto.lane.previous": {
+    "message": "前のノート"
+  },
+  "oto.lane.asRecorded": {
+    "message": "録音そのまま"
+  },
+  "oto.lane.stretched": {
+    "message": "引き伸ばし"
+  },
+  "oto.lane.beat": {
+    "message": "ノートはここから始まる"
+  },
+  "oto.reset": {
+    "message": "リセット"
   }
 }

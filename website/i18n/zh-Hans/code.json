@@ -325,5 +325,71 @@
   "theme.tags.tagsPageTitle": {
     "message": "标签",
     "description": "The title of the tag list page"
+  },
+  "oto.left.name": {
+    "message": "左边界"
+  },
+  "oto.left.short": {
+    "message": "左"
+  },
+  "oto.left.help": {
+    "message": "开始使用声音的位置，它左侧的部分都会被忽略。"
+  },
+  "oto.ovl.name": {
+    "message": "重叠"
+  },
+  "oto.ovl.short": {
+    "message": "重"
+  },
+  "oto.ovl.help": {
+    "message": "前一个音符淡出到这里为止，与这个声音交叉淡化。可以位于左边界的左侧（负值），此时两个音之间会留出空隙。"
+  },
+  "oto.preu.name": {
+    "message": "先行发声"
+  },
+  "oto.preu.short": {
+    "message": "先"
+  },
+  "oto.preu.help": {
+    "message": "正好对齐音符开始位置的点，通常是元音的起点。它之前的部分会提前于拍子唱出。拖动它时所有线会一起移动；按住 Shift 只移动它自己。"
+  },
+  "oto.fixed.name": {
+    "message": "固定"
+  },
+  "oto.fixed.short": {
+    "message": "固"
+  },
+  "oto.fixed.help": {
+    "message": "从左边界到这里的部分不会被拉伸，因此辅音能保持自然的长度。"
+  },
+  "oto.right.name": {
+    "message": "右边界"
+  },
+  "oto.right.short": {
+    "message": "右边界"
+  },
+  "oto.right.help": {
+    "message": "停止使用声音的位置。固定与右边界之间的部分会被拉伸以填满音符长度。写成负值时，表示从左边界算起的长度。"
+  },
+  "oto.figure.label": {
+    "message": "可交互的原音设定参数编辑器"
+  },
+  "oto.lane.caption": {
+    "message": "当这个音符跟在另一个音符之后时，UTAU 如何使用它："
+  },
+  "oto.lane.previous": {
+    "message": "前一个音符"
+  },
+  "oto.lane.asRecorded": {
+    "message": "按原样播放"
+  },
+  "oto.lane.stretched": {
+    "message": "拉伸"
+  },
+  "oto.lane.beat": {
+    "message": "音符从这里开始"
+  },
+  "oto.reset": {
+    "message": "重置"
   }
 }

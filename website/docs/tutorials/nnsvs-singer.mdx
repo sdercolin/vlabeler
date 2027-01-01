@@ -1,0 +1,114 @@
+---
+sidebar_position: 2
+title: Labeling NNSVS/ENUNU data
+---
+
+# Labeling NNSVS/ENUNU data
+
+This tutorial shows how to check and fix the phoneme labels (`.lab` files) of an NNSVS/ENUNU singing database:
+creating a project, editing connected entries in the multi-entry editing mode, splitting entries with the
+scissors, and exporting the labels.
+
+Unlike UTAU oto entries, these labels are [connected](../concepts/how-vlabeler-works#independent-entries-vs-connected-entries):
+the entries of a sample follow each other without gaps, and each border is shared by two entries.
+
+## What you need
+
+A folder with the recordings and their labels, where each `.lab` file has the same name as its `.wav` file:
+
+```
+Yanagi AI/
+├── wav/
+│   ├── 1.wav
+│   ├── 2.wav
+│   └── ...
+└── lab/
+    ├── 1.lab
+    ├── 2.lab
+    └── ...
+```
+
+If your folders have other names, you can change them in the labeler settings (see below). For a single
+`.lab` file, use the **Sinsy lab labeler** instead; see [Choosing a labeler](../getting-started/choosing-a-labeler).
+
+## 1. Create the project
+
+Click **New Project...** on the start page.
+
+### Directory
+
+![Directory settings with the singer folder as sample directory](/img/tutorials/nnsvs/new-directory.webp)
+
+Set **Sample directory** to the folder that contains `wav` and `lab`.
+
+### Labeler
+
+![Labeler settings with NNSVS singer labeler selected](/img/tutorials/nnsvs/new-labeler.webp)
+
+Choose the **NNSVS** category and the **NNSVS singer labeler**. Click the gear icon to check its settings:
+
+![Settings of the NNSVS singer labeler](/img/tutorials/nnsvs/labeler-settings.webp)
+
+- **wav folder name** / **lab folder name**: the folders to read from.
+- **Default entry name**: the name of the entry created for a sample that has no label yet.
+
+### Data source
+
+Keep **Default** and click **Finish**. Every wav file becomes a
+[subproject](../concepts/how-vlabeler-works#from-files-to-entries) together with the `.lab` file of the same name, so
+the subproject tabs are named after your files.
+
+## 2. The multi-entry editing mode
+
+![The editor in multi-entry editing mode, showing the entries eng, d, ao, zh and e of sample 1](/img/tutorials/nnsvs/multi-entry.webp)
+
+For connected labels, the editor shows all entries of the sample at once; the title says e.g. *editing 396 entries in
+sample 1*. The entry names are shown at the top of the canvas, and the borders of the current entry are highlighted.
+
+- Click an entry in the list, or use `Up`/`Down`, to move between entries. The canvas follows the current entry.
+- Click a name at the top of the canvas to rename that entry; long-click it to go to it.
+- The button next to the focus button in the bottom bar switches between the multi-entry and the single entry mode.
+
+See [Multi-entry editing mode](../editor/multi-entry-editing) for more options.
+
+## 3. Move borders
+
+<video src="/img/tutorials/nnsvs/move-border.mp4" autoPlay loop muted playsInline controls width="100%" />
+
+Drag a border to move it. Since the border is shared, the entry on its left gets longer and the entry on its right
+gets shorter (or the other way around). Both entries are marked as done.
+
+Listen while you adjust: press `Space` to play the current entry, or right-click on the canvas to play the clicked
+section. The [Playback tool](../editor/tools#playback) lets you play any range you drag over.
+
+## 4. Split entries with the scissors
+
+<video src="/img/tutorials/nnsvs/scissors.mp4" autoPlay loop muted playsInline controls width="100%" />
+
+When a phoneme is missing, cut an existing entry into two:
+
+1. Switch to the scissors with **Edit** > **Tools** > **Scissors** (or the toolbox, **View** > **Show Toolbox**).
+   A line follows your cursor on the canvas.
+2. Click where the new border should be. The first part is played so you can check it.
+3. A name box appears on the canvas, filled with the original name. Type the name of the first part and press
+   `Enter`, or press `Esc` to cancel. Moving the cursor away also confirms the current name.
+4. The entry is split, and the editor goes to the first part.
+
+Switch back to the cursor with **Edit** > **Tools** > **Cursor** to continue dragging borders. What is played and
+which part is named can be changed in **Settings** > **Preferences** > **Editor** > **Scissors**.
+
+## 5. Save and export
+
+Edits are saved to the project file with **File** > **Save**. To write the `.lab` files:
+
+- **File** > **Export All Label Files Overwriting** writes every subproject back to its own `.lab` file.
+- **File** > **Export Label File Overwriting** writes only the current subproject.
+- **File** > **Export Label File...** lets you save the current subproject's `.lab` file somewhere else.
+
+If you turn on **Auto-export** under **Advanced Settings** on the data source page when creating the project, every
+save also overwrites the `.lab` files.
+
+## Next steps
+
+- [Browsing entries](../editor/browsing-entries): search and filter entries, e.g. to find every `pau`.
+- [Tools](../editor/tools): the scissors and playback options in detail.

@@ -30,5 +30,21 @@
   "sidebar.docs.category.Miscellaneous.link.generated-index.description": {
     "message": "アプリディレクトリ、ログ、アプリ使用データのトラッキング。",
     "description": "The generated-index page description for category 'Miscellaneous' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Concepts": {
+    "message": "コンセプト",
+    "description": "The label for category 'Concepts' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Concepts.link.generated-index.description": {
+    "message": "vLabeler が作業をどのように構成しているか、そして編集するパラメータが実際に何を意味するか。",
+    "description": "The generated-index page description for category 'Concepts' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Tutorials": {
+    "message": "チュートリアル",
+    "description": "The label for category 'Tutorials' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Tutorials.link.generated-index.description": {
+    "message": "ラベリング作業を最初から最後まで順を追って解説します。",
+    "description": "The generated-index page description for category 'Tutorials' in sidebar 'docs'"
   }
 }

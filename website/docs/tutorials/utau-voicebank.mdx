@@ -1,0 +1,156 @@
+---
+sidebar_position: 1
+title: Labeling an UTAU voicebank
+---
+
+# Labeling an UTAU voicebank
+
+This tutorial walks through a complete oto editing session: creating a project for a voicebank with several pitch
+folders, adjusting entries, tracking your progress, batch editing, and exporting the `oto.ini` files.
+
+If you are not sure what offset, overlap, preutterance, fixed and cutoff mean, read
+[UTAU oto parameters](../concepts/utau-oto-parameters) first.
+
+## What you need
+
+A voicebank folder such as:
+
+```
+Akatsuki Yanagi/
+├── character.txt
+├── C4/
+│   ├── _ああいあうえあ.wav
+│   ├── ...
+│   └── oto.ini        (optional)
+├── E4/
+└── G3/
+```
+
+:::tip
+vLabeler only writes `oto.ini` when you export, but it is still a good idea to back up your voicebank before you
+start.
+:::
+
+## 1. Open the voicebank
+
+### Quick edit (recommended)
+
+On the start page, click **Edit UTAU singer...** under **Quick Edit** and select the voicebank's root folder, the one
+containing `character.txt`. That's all: vLabeler creates a project for the whole voicebank and opens the editor.
+
+- The project uses the **UTAU singer labeler**, with one
+  [subproject](../concepts/how-vlabeler-works#from-files-to-entries) for every pitch folder. It reads the existing
+  `oto.ini` files; a folder without one gets an entry with default values for every wav file.
+- The project file is saved as `<folder name>_quickedit.lbp` inside the voicebank folder.
+- **Auto-export** is on: every time you save the project, all `oto.ini` files are overwritten with your edits.
+
+To edit a single `oto.ini` instead, use **Edit UTAU oto file...** and select that file. See
+[Quick edit](../getting-started/quick-edit) for details.
+
+### New project (for more control)
+
+Use **New Project...** on the start page instead when you want to generate entries with a template generator,
+store the project somewhere else, or decide yourself when to write the `oto.ini` files. The project is created in
+three steps.
+
+#### Directory
+
+![Directory settings with the voicebank root as sample directory](/img/tutorials/utau/new-1-directory.webp)
+
+Set **Sample directory** to the voicebank's root folder, the one containing `character.txt`. The project name is
+filled in automatically; change it if you like. The project file (`.lbp`) is saved in the sample directory by
+default; you can change it with **Project location** under **Advanced Settings**.
+
+#### Labeler
+
+![Labeler settings with UTAU singer labeler selected](/img/tutorials/utau/new-2-labeler.webp)
+
+Choose the **UTAU** category and the **UTAU singer labeler**. It creates one subproject for every folder directly
+under the root that contains wav files, so you can edit all pitches in one project. If you only want to edit a single `oto.ini`, use the
+**UTAU oto labeler** instead. Click the gear icon to see the labeler's settings, e.g. whether the root folder itself
+should be included.
+
+#### Data source
+
+- **Default**: reads the existing `oto.ini` files, the same as quick edit.
+- **Template generator**: generates entries from the sample file names instead, which is useful for a freshly
+  recorded voicebank. The built-in generators are **CV oto generator** (one entry per file), and **VCV oto
+  generator** and **CVVC oto generator**, which split continuous recordings like `_ああいあうえあ.wav` into aliases
+  based on the recording BPM. Click the gear icon to set the BPM and other parameters.
+
+![Warning shown when choosing a template generator with the UTAU singer labeler](/img/tutorials/utau/new-3-template-warning.webp)
+
+:::warning
+With the UTAU singer labeler, a template generator runs for every subproject. When you export, the generated entries
+replace the existing `oto.ini` files. Only use it when that is what you want.
+:::
+
+Click **Finish**. The editor opens with the first subproject. See [Editor overview](../editor/overview) for the parts
+of the screen.
+
+## 2. Edit entries
+
+<video src="/img/tutorials/utau/edit-entry.mp4" autoPlay loop muted playsInline controls width="100%" />
+
+1. Drag the **preutterance** line to where the vowel starts. All lines move together, so the whole entry lands in the
+   right place at once.
+2. Fine-tune the **overlap**, **fixed** and **cutoff** lines. Turn on **View** > **Show Properties** to see the
+   resulting `oto.ini` values while you drag.
+3. Press `Space` to listen to the entry, or right-click on the canvas to play the clicked section.
+4. Press `Down` (or scroll the mouse wheel) to go to the next entry.
+
+When you edit an entry, it is marked as **done** automatically (the check mark next to the entry name). You can
+change this, or make the editor go to the next entry after each edit, in **Settings** > **Preferences** >
+**Editor** > **Post-editing actions**.
+
+Edits can be reverted with **Edit** > **Undo**. By default, vLabeler regularly saves your work to a temporary file so
+it can be recovered after a crash, but the project file itself is only written when you use **File** > **Save**.
+You can change this in **Settings** > **Preferences** > **Auto save**.
+
+## 3. Track your progress
+
+<video src="/img/tutorials/utau/track-progress.mp4" autoPlay loop muted playsInline controls width="100%" />
+
+- Click the star next to the entry name (or press `K`) to mark entries you want to come back to.
+- Click the arrow next to the search box to expand the filters. The check mark filter switches between *all
+  entries*, *only done* and *only not done*; the star filter works the same way. The counter shows how many entries
+  match.
+- To skip finished entries while navigating, toggle the **link** button in the filters. See
+  [Browsing entries](../editor/browsing-entries) for the search syntax and more.
+
+## 4. Batch edit
+
+Some changes are easier to make for many entries at once. Open **Tools** > **Batch Edit** and choose a plugin.
+
+![The Batch edit oto parameter plugin dialog](/img/tutorials/utau/batch-edit.webp)
+
+For example, to set every overlap to one third of the preutterance with **Batch edit oto parameter**:
+
+1. Leave **Entry filters** empty to edit all entries, or add filters to select some of them.
+2. Set **Parameter to edit** to `Overlap`.
+3. Set **Expression** to `${Preutterance} / 3`.
+4. Click **Execute**.
+
+Batch edit plugins work on the current subproject. The whole batch can be reverted with a single **Undo**. See
+[Plugins](../customization/plugins) for other plugins.
+
+## 5. Save and export
+
+If you opened the voicebank with quick edit, **File** > **Save** already writes all `oto.ini` files. Otherwise, your
+edits live in the project file until you export them:
+
+- **File** > **Export All Label Files Overwriting** writes every subproject back to its own `oto.ini`.
+- **File** > **Export Label File Overwriting** writes only the current subproject.
+- **File** > **Export Label File...** lets you save the current subproject's `oto.ini` somewhere else.
+
+To continue later, pick the project from **Recent** on the start page, or open the `.lbp` file with **Open...**.
+
+:::note
+Running quick edit on the same folder again creates the project anew from the `oto.ini` files and may overwrite
+the previous quick edit project, losing marks such as done and starred. Reopen it from **Recent** instead.
+:::
+
+## Next steps
+
+- [Keyboard/mouse actions](../editor/key-actions): the shortcuts that make editing faster, such as `Q`/`W`/`E`/`R`/`T`.
+- [Tools](../editor/tools): the Playback tool for listening to any range of a sample.

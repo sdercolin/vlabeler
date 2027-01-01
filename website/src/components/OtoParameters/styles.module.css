@@ -1,0 +1,141 @@
+/* Line colors follow the field colors in the bundled oto labeler, darkened for light mode. */
+.figure {
+  --oto-left: #8a6410;
+  --oto-ovl: #2f9e1f;
+  --oto-preu: #e0173d;
+  --oto-fixed: #1b51ff;
+  --oto-right: #6b6b6b;
+  margin: 1.5rem 0;
+}
+
+[data-theme='dark'] .figure {
+  --oto-left: #c99a2e;
+  --oto-ovl: #7fff39;
+  --oto-preu: #ff4d6d;
+  --oto-fixed: #5c85ff;
+  --oto-right: #e0e0e0;
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  user-select: none;
+  overflow: visible;
+}
+
+.canvas {
+  fill: var(--ifm-color-emphasis-100);
+}
+
+.wave {
+  fill: var(--ifm-color-emphasis-600);
+}
+
+.ignored {
+  fill: var(--ifm-color-emphasis-500);
+  opacity: 0.45;
+}
+
+.fixedFill {
+  fill: var(--oto-fixed);
+  opacity: 0.25;
+}
+
+.line {
+  cursor: ew-resize;
+  outline: none;
+}
+
+.line line {
+  stroke-width: 2;
+}
+
+.line text {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.line.active line,
+.line:focus-visible line {
+  stroke-width: 4;
+}
+
+.hit {
+  fill: transparent;
+}
+
+.left { color: var(--oto-left); }
+.ovl { color: var(--oto-ovl); }
+.preu { color: var(--oto-preu); }
+.fixed { color: var(--oto-fixed); }
+.right { color: var(--oto-right); }
+
+.line line {
+  stroke: currentColor;
+}
+
+.line text {
+  fill: currentColor;
+}
+
+.caption {
+  font-size: 15px;
+  fill: var(--ifm-color-emphasis-700);
+}
+
+.laneText {
+  font-size: 15px;
+  fill: var(--ifm-color-emphasis-900);
+}
+
+.prevNote {
+  fill: var(--ifm-color-emphasis-300);
+}
+
+.asRecorded {
+  fill: var(--oto-fixed);
+  opacity: 0.35;
+}
+
+.stretched {
+  fill: var(--ifm-color-emphasis-400);
+}
+
+.beat {
+  stroke: var(--oto-preu);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+.oto {
+  margin: 1rem 0;
+  font-size: 0.95rem;
+  overflow-x: auto;
+}
+
+.value {
+  font-weight: 600;
+}
+
+.value.active {
+  text-decoration: underline;
+}
+
+.legend {
+  margin: 0 0 1rem;
+}
+
+.item {
+  padding: 0.4rem 0.6rem;
+  border-left: 3px solid transparent;
+}
+
+.item dd {
+  margin: 0;
+}
+
+.activeItem {
+  border-left-color: var(--ifm-color-primary);
+  background: var(--ifm-color-emphasis-100);
+}

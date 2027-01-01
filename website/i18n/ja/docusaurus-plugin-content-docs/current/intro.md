@@ -25,6 +25,8 @@ title: はじめに
 
 - vLabeler を初めて使う方は、[インストール](./getting-started/installation.md) と
   [ラベラーを選ぶ](./getting-started/choosing-a-labeler.md) から始めてください。
+- サブプロジェクトやエントリ、原音設定のパラメータがよくわからない方は、[コンセプト](./category/concepts) のセクションを読んでから、
+  [UTAU 音源のチュートリアル](./tutorials/utau-voicebank) で一連の流れを体験してください。
 - すでに編集を始めている方は、[キーボード/マウス操作](./editor/key-actions.md) をはじめとするエディタのセクションで、
   キーボード/マウス操作、ツール、エントリの移動について確認できます。
 - 新しいラベル形式をサポートしたい場合や、作業を自動化したい場合は、
