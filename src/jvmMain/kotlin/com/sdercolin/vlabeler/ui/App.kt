@@ -17,6 +17,7 @@ import com.sdercolin.vlabeler.ui.dialog.CommonConfirmationDialogAction
 import com.sdercolin.vlabeler.ui.dialog.EmbeddedDialog
 import com.sdercolin.vlabeler.ui.dialog.QuickLaunchManagerDialog
 import com.sdercolin.vlabeler.ui.dialog.ReloadLabelDialog
+import com.sdercolin.vlabeler.ui.dialog.ReloadProjectStructureDialog
 import com.sdercolin.vlabeler.ui.dialog.TrackingSettingsDialog
 import com.sdercolin.vlabeler.ui.dialog.WarningDialog
 import com.sdercolin.vlabeler.ui.dialog.customization.CustomizableItemManagerDialog
@@ -234,6 +235,17 @@ fun App(
                     appState.closeReloadLabelDialog()
                     if (result != null) {
                         appState.applyAllReloadedEntries(args.reloads, result)
+                    }
+                },
+            )
+        }
+        appState.reloadProjectStructureDialogArgs?.let { reload ->
+            ReloadProjectStructureDialog(
+                reload = reload,
+                finish = { removedModuleNames ->
+                    appState.closeReloadProjectStructureDialog()
+                    if (removedModuleNames != null) {
+                        appState.applyProjectStructureReload(reload, removedModuleNames)
                     }
                 },
             )

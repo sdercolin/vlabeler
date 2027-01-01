@@ -203,6 +203,11 @@ fun FrameWindowScope.Menu(
                         )
                     }
                     Item(
+                        string(Strings.MenuFileReloadProjectStructure),
+                        onClick = { appState.reloadProjectStructure() },
+                        enabled = appState.isEditorActive && appState.canReloadProjectStructure(),
+                    )
+                    Item(
                         string(Strings.MenuFileExport),
                         onClick = { appState.requestExport(overwrite = false) },
                         shortcut = KeyAction.ExportProject.getKeyShortCut(),

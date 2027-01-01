@@ -9,9 +9,12 @@ import com.sdercolin.vlabeler.exception.ProjectUpdateOnSampleException
 import com.sdercolin.vlabeler.exception.PropertySetterRuntimeException
 import com.sdercolin.vlabeler.exception.PropertySetterUnexpectedRuntimeException
 import com.sdercolin.vlabeler.io.ModuleLabelReload
+import com.sdercolin.vlabeler.io.ProjectStructureReload
+import com.sdercolin.vlabeler.io.applyStructureReload
 import com.sdercolin.vlabeler.io.autoSaveTemporaryProjectFile
 import com.sdercolin.vlabeler.io.exportProject
 import com.sdercolin.vlabeler.io.exportProjectModule
+import com.sdercolin.vlabeler.io.loadProjectStructureReload
 import com.sdercolin.vlabeler.io.reloadEntriesFromLabelFile
 import com.sdercolin.vlabeler.io.saveProjectFile
 import com.sdercolin.vlabeler.model.AppConf
@@ -162,6 +165,14 @@ interface ProjectStore {
     fun applyAllReloadedEntries(reloads: List<ModuleLabelReload>, configs: ReloadLabelConfigs = ReloadLabelConfigs())
     fun autoReloadLabel(behavior: AppConf.AutoReload.Behavior, moduleName: String)
     suspend fun terminalAutoReloadLabel()
+
+    /**
+     * Re-runs the project constructor of the labeler to update the project structure (modules and their paths) from
+     * the current files, after a confirmation dialog. Contents of existing modules are not changed.
+     */
+    fun reloadProjectStructure()
+    fun canReloadProjectStructure(): Boolean
+    fun applyProjectStructureReload(reload: ProjectStructureReload, removedModuleNames: Set<String>)
 
     suspend fun withExporting(onSuccess: suspend () -> File)
     fun updateEntryFilter(updater: EntryFilter.() -> EntryFilter?)
@@ -928,6 +939,27 @@ class ProjectStoreImpl(
                 acc.applyReloadedEntries(reload.moduleName, reload.entries, reload.diff, configs)
             }
         }
+    }
+
+    override fun reloadProjectStructure() {
+        val project = project ?: return
+        scope.launch {
+            progressState.showProgress()
+            val reload = withContext(Dispatchers.IO) { loadProjectStructureReload(project) }
+                .getOrElse {
+                    errorState.showError(it, null)
+                    progressState.hideProgress()
+                    return@launch
+                }
+            progressState.hideProgress()
+            dialogState?.openReloadProjectStructureDialog(reload)
+        }
+    }
+
+    override fun canReloadProjectStructure(): Boolean = project?.labelerConf?.isSelfConstructed == true
+
+    override fun applyProjectStructureReload(reload: ProjectStructureReload, removedModuleNames: Set<String>) {
+        editProject { applyStructureReload(reload, removedModuleNames) }
     }
 
     private var fileChangeDetection: FileChangeDetection? = null
