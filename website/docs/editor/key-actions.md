@@ -35,7 +35,7 @@ Please also see the section of the [Playback tool](./tools.md#playback) for more
 
 - `Shift` + mouse wheel scroll: horizontal scroll
 - `F` or Focus button in the center of the bottom bar: Scroll to center the current entry on the screen
-  - To center a specific parameter instead of the whole entry (e.g. the preutterance in UTAU), choose it in **Navigate** > **Scroll Target**. The choice is remembered per labeler and also applies to automatic scrolling.
+  - To center a specific parameter instead of the whole entry (e.g. the preutterance in UTAU), choose it in **Navigate** > **Center On**. The choice is remembered per labeler and also applies to automatic scrolling.
 
 ## Zoom in/out
 

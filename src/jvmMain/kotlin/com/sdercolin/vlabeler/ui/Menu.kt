@@ -511,7 +511,10 @@ fun FrameWindowScope.Menu(
                         enabled = appState.isEditorActive && appState.isScrollFitEnabled,
                     )
                     val scrollFitLabelerConf = appState.project?.labelerConf
-                    Menu(string(Strings.MenuNavigateScrollFitTarget), enabled = scrollFitLabelerConf != null) {
+                    Menu(
+                        string(Strings.MenuNavigateScrollFitTarget),
+                        enabled = scrollFitLabelerConf?.fields?.isNotEmpty() == true,
+                    ) {
                         if (scrollFitLabelerConf != null) {
                             val appRecord by appState.appRecordFlow.collectAsState()
                             val targetFieldName = appRecord.scrollFitTargetFieldNames[scrollFitLabelerConf.name]
@@ -526,8 +529,12 @@ fun FrameWindowScope.Menu(
                                 },
                             )
                             scrollFitLabelerConf.fields.forEach { field ->
+                                // Fields only have short labels; a property with the same name carries the full name
+                                val fieldDisplayName = scrollFitLabelerConf.properties
+                                    .find { it.name == field.name }?.displayedName?.get()
+                                    ?: field.label.get()
                                 CheckboxItem(
-                                    field.label.get(),
+                                    fieldDisplayName,
                                     checked = targetFieldName == field.name,
                                     onCheckedChange = {
                                         appState.appRecordStore.update {
