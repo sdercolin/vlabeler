@@ -30,5 +30,21 @@
   "sidebar.docs.category.Miscellaneous.link.generated-index.description": {
     "message": "앱 폴더, 로그, 앱 사용 기록 추적에 관해 다뤄요.",
     "description": "The generated-index page description for category 'Miscellaneous' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Concepts": {
+    "message": "개념",
+    "description": "The label for category 'Concepts' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Concepts.link.generated-index.description": {
+    "message": "vLabeler가 작업을 어떻게 구성하는지, 그리고 편집하는 파라미터가 실제로 무엇을 의미하는지 다뤄요.",
+    "description": "The generated-index page description for category 'Concepts' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Tutorials": {
+    "message": "튜토리얼",
+    "description": "The label for category 'Tutorials' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Tutorials.link.generated-index.description": {
+    "message": "라벨링 작업 전체를 단계별로 따라가 봐요.",
+    "description": "The generated-index page description for category 'Tutorials' in sidebar 'docs'"
   }
 }

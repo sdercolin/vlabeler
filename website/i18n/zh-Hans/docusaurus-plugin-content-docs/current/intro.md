@@ -25,6 +25,8 @@ Demo 视频（英语）发布于 [YouTube](https://youtu.be/xFX8SRrJEzM)
 
 - 第一次使用 vLabeler？请从 [安装](./getting-started/installation.md) 和
   [选择标注器](./getting-started/choosing-a-labeler.md) 开始。
+- 不太清楚子项目、条目或原音设定参数是什么？请阅读 [基本概念](./category/concepts) 章节，
+  然后跟着 [UTAU 声库教程](./tutorials/utau-voicebank) 完整地走一遍。
 - 已经开始编辑了？请参阅以 [键盘/鼠标操作](./editor/key-actions.md) 开始的编辑器章节，
   了解键盘/鼠标操作、工具和条目导航。
 - 想要支持新的标注文件格式，或自动化您的工作流程？请参阅

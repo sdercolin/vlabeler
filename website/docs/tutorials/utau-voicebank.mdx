@@ -31,11 +31,29 @@ vLabeler only writes `oto.ini` when you export, but it is still a good idea to b
 start.
 :::
 
-## 1. Create the project
+## 1. Open the voicebank
 
-Click **New Project...** on the start page. The project is created in three steps.
+### Quick edit (recommended)
 
-### Directory
+On the start page, click **Edit UTAU singer...** under **Quick Edit** and select the voicebank's root folder, the one
+containing `character.txt`. That's all: vLabeler creates a project for the whole voicebank and opens the editor.
+
+- The project uses the **UTAU singer labeler**, with one
+  [subproject](../concepts/how-vlabeler-works#from-files-to-entries) for every pitch folder. It reads the existing
+  `oto.ini` files; a folder without one gets an entry with default values for every wav file.
+- The project file is saved as `<folder name>_quickedit.lbp` inside the voicebank folder.
+- **Auto-export** is on: every time you save the project, all `oto.ini` files are overwritten with your edits.
+
+To edit a single `oto.ini` instead, use **Edit UTAU oto file...** and select that file. See
+[Quick edit](../getting-started/quick-edit) for details.
+
+### New project (for more control)
+
+Use **New Project...** on the start page instead when you want to generate entries with a template generator,
+store the project somewhere else, or decide yourself when to write the `oto.ini` files. The project is created in
+three steps.
+
+#### Directory
 
 ![Directory settings with the voicebank root as sample directory](/img/tutorials/utau/new-1-directory.webp)
 
@@ -43,20 +61,18 @@ Set **Sample directory** to the voicebank's root folder, the one containing `cha
 filled in automatically; change it if you like. The project file (`.lbp`) is saved in the sample directory by
 default; you can change it with **Project location** under **Advanced Settings**.
 
-### Labeler
+#### Labeler
 
 ![Labeler settings with UTAU singer labeler selected](/img/tutorials/utau/new-2-labeler.webp)
 
-Choose the **UTAU** category and the **UTAU singer labeler**. It creates one
-[subproject](../concepts/how-vlabeler-works#from-files-to-entries) for every folder directly under the root that
-contains wav files, so you can edit all pitches in one project. If you only want to edit a single `oto.ini`, use the
+Choose the **UTAU** category and the **UTAU singer labeler**. It creates one subproject for every folder directly
+under the root that contains wav files, so you can edit all pitches in one project. If you only want to edit a single `oto.ini`, use the
 **UTAU oto labeler** instead. Click the gear icon to see the labeler's settings, e.g. whether the root folder itself
 should be included.
 
-### Data source
+#### Data source
 
-- **Default**: reads the existing `oto.ini` of each folder. For a folder without an `oto.ini`, one entry with
-  default values is created for every wav file.
+- **Default**: reads the existing `oto.ini` files, the same as quick edit.
 - **Template generator**: generates entries from the sample file names instead, which is useful for a freshly
   recorded voicebank. The built-in generators are **CV oto generator** (one entry per file), and **VCV oto
   generator** and **CVVC oto generator**, which split continuous recordings like `_ああいあうえあ.wav` into aliases
@@ -120,13 +136,19 @@ Batch edit plugins work on the current subproject. The whole batch can be revert
 
 ## 5. Save and export
 
-Your edits live in the project file until you export them:
+If you opened the voicebank with quick edit, **File** > **Save** already writes all `oto.ini` files. Otherwise, your
+edits live in the project file until you export them:
 
 - **File** > **Export All Label Files Overwriting** writes every subproject back to its own `oto.ini`.
 - **File** > **Export Label File Overwriting** writes only the current subproject.
 - **File** > **Export Label File...** lets you save the current subproject's `oto.ini` somewhere else.
 
-To reopen your work later, open the `.lbp` file with **Open...** on the start page, or pick it from **Recent**.
+To continue later, pick the project from **Recent** on the start page, or open the `.lbp` file with **Open...**.
+
+:::note
+Running quick edit on the same folder again creates the project anew from the `oto.ini` files and may overwrite
+the previous quick edit project, losing marks such as done and starred. Reopen it from **Recent** instead.
+:::
 
 ## Next steps
 

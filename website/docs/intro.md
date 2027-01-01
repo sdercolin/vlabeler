@@ -26,6 +26,8 @@ Some UI elements may be different in the latest version.
 
 - New to vLabeler? Start with [Installation](./getting-started/installation.md) and
   [Choosing a labeler](./getting-started/choosing-a-labeler.md).
+- Not sure what subprojects, entries or oto parameters are? Read the [Concepts](./category/concepts) section, then
+  follow the [UTAU voicebank tutorial](./tutorials/utau-voicebank) for a complete walkthrough.
 - Already editing? See the [Editor](/category/editor) section for keyboard/mouse actions, tools, and
   entry navigation.
 - Want to support a new label format or automate your workflow? See
