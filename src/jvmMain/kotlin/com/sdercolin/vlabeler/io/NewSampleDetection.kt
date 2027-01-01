@@ -1,5 +1,6 @@
 package com.sdercolin.vlabeler.io
 
+import com.sdercolin.vlabeler.model.LabelerConf
 import com.sdercolin.vlabeler.model.Project
 import com.sdercolin.vlabeler.util.equalsAsFileName
 import java.io.File
@@ -35,12 +36,11 @@ fun Project.listCurrentSampleFiles(): Set<File> = getSampleDirectoriesWithModule
 /**
  * Finds sample files that are neither in [knownSampleFiles] nor used by any entry of the module using their directory.
  *
- * Only non-continuous labelers with directories used by a single module are supported: in a continuous module, the
- * entries cover a single sample, so a new sample always belongs to a new module (which reloading the project
- * structure handles) instead of an existing one.
+ * Only supported for labelers with [LabelerConf.allowNewSampleDetection], and only for directories used by a single
+ * module.
  */
 fun Project.findNewSamples(knownSampleFiles: Set<File>): List<NewSamples> {
-    if (labelerConf.continuous) return emptyList()
+    if (!labelerConf.allowNewSampleDetection) return emptyList()
     return getSampleDirectoriesWithModuleNames().mapNotNull { (directory, moduleNames) ->
         val moduleName = moduleNames.singleOrNull() ?: return@mapNotNull null
         val usedSampleNames = modules.first { it.name == moduleName }.entries.map { it.sample }

@@ -55,6 +55,9 @@ import java.io.File
  * @property continuous Whether the entries are continuous, i.e. the end time of an entry is the start time of the next
  *     entry.
  * @property allowSameNameEntry Whether a module can contain entries with the same name.
+ * @property allowNewSampleDetection Whether sample files newly added to the sample directory of a module are detected
+ *    while the project is open, and offered to be added to that module as default entries. Enable it only if every
+ *    sample file in the sample directory of a module belongs to that module.
  * @property defaultEntryName Default name of the entry. If null, sample file name without extension will be used.
  * @property defaultValues Default value listed as [start, *fields, end] in milliseconds.
  * @property defaultExtras (Deprecated) Use [extraFields] instead.
@@ -100,6 +103,7 @@ data class LabelerConf(
     val displayOrder: Int = 0,
     val continuous: Boolean = false,
     val allowSameNameEntry: Boolean = false,
+    val allowNewSampleDetection: Boolean = false,
     val defaultEntryName: String? = null,
     val defaultValues: List<Float>,
     val defaultExtras: List<String>? = null,

@@ -1,9 +1,10 @@
 {
     "name": "utau-singer.default",
-    "version": 27,
+    "version": 28,
     "serialVersion": 3,
     "singleFile": false,
     "extension": "ini",
+    "allowNewSampleDetection": true,
     "displayedName": {
         "en": "UTAU singer labeler",
         "zh": "UTAU singer 标注器",

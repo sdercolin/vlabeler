@@ -984,7 +984,7 @@ class ProjectStoreImpl(
         stopWatchingNewSamples()
         val project = project ?: return
         if (!appConf.value.autoReload.watchNewSamples || isWatchingNewSamplesDisabledInSession) return
-        if (project.labelerConf.continuous) return
+        if (!project.labelerConf.allowNewSampleDetection) return
         knownSampleFiles = project.listCurrentSampleFiles()
         newSampleWatchers = project.getSampleDirectoriesWithModuleNames().keys.map { directory ->
             FileChangeDetection(

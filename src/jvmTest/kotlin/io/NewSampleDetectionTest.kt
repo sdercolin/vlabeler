@@ -17,6 +17,7 @@ import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 class NewSampleDetectionTest {
 
@@ -78,12 +79,18 @@ class NewSampleDetectionTest {
     }
 
     @Test
-    fun `continuous labelers are not supported`() {
+    fun `labelers without allowNewSampleDetection are not supported`() {
         val known = project.listCurrentSampleFiles()
         TestWav.write(sampleDir.resolve("C4/_u_ku.wav"))
-        val continuous = project.copy(labelerConf = project.labelerConf.copy(continuous = true))
+        val notAllowed = project.copy(labelerConf = project.labelerConf.copy(allowNewSampleDetection = false))
 
-        assertEquals(emptyList(), continuous.findNewSamples(known))
+        assertEquals(emptyList(), notAllowed.findNewSamples(known))
+    }
+
+    @Test
+    fun `bundled UTAU labelers allow new sample detection`() {
+        assertTrue(TestLabelers.utauSinger.allowNewSampleDetection)
+        assertTrue(TestLabelers.utauOto.allowNewSampleDetection)
     }
 
     @Test

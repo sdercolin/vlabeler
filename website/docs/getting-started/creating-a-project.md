@@ -30,7 +30,7 @@ available for labelers that construct subprojects, such as the UTAU singer label
 - Subprojects that are no longer found are kept, unless you check them for removal in the confirmation dialog
 
 While a project is open, vLabeler also watches the sample directories. When new sample files are added, it asks
-whether to generate default entries for them. This works for labelers that are not continuous (e.g. UTAU), where each
-subproject has its own sample directory. Files added while the project is closed are not detected; use
+whether to generate default entries for them. This works for labelers that support it, such as the built-in
+UTAU labelers. Files added while the project is closed are not detected; use
 `Reload Project Structure...` or the sample list for them. You can turn this off in `Settings` > `Preferences...` >
 `Auto reload` > `Detect new sample files`.
