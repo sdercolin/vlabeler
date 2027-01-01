@@ -50,26 +50,19 @@ class ScrollFitViewModel(private val coroutineScope: CoroutineScope) {
         canvasLength: Float,
         entriesInPixel: List<EntryInPixel>,
         currentIndex: Int,
+        targetPointIndex: Int? = null,
     ) {
-        val scrollMax = horizontalScrollState.maxValue
-        val screenLength = canvasLength - scrollMax
         val entry = entriesInPixel.find { it.index == currentIndex } ?: return
-        val start = entry.start
-        val end = entry.end
-        val center = if (end - start <= screenLength - (2 * screenLength / MIN_SCREEN_RATIO_OFFSET)) {
-            (start + end) / 2
-        } else {
-            if (showLeftSide) {
-                start + screenLength / 2 - screenLength / MIN_SCREEN_RATIO_OFFSET
-            } else {
-                end - screenLength / 2 + screenLength / MIN_SCREEN_RATIO_OFFSET
-            }
-        }
-        val target = when (mode) {
-            Mode.NORMAL -> center - screenLength / 2
-            Mode.FORWARD -> start - screenLength / 2
-        }
-        update(target.toInt().coerceAtMost(scrollMax).coerceAtLeast(0))
+        update(
+            calculateScrollValue(
+                showLeftSide,
+                horizontalScrollState.maxValue,
+                canvasLength,
+                entry,
+                targetPointIndex,
+                mode,
+            ),
+        )
     }
 
     private fun update(value: Int) {
@@ -94,5 +87,41 @@ class ScrollFitViewModel(private val coroutineScope: CoroutineScope) {
 
     companion object {
         private const val MIN_SCREEN_RATIO_OFFSET = 20
+
+        /**
+         * Calculates the scroll value to fit the [entry] on the screen. If [targetPointIndex] refers to an existing
+         * point of the entry, that point is placed in the center of the screen regardless of the [mode].
+         */
+        internal fun calculateScrollValue(
+            showLeftSide: Boolean,
+            scrollMax: Int,
+            canvasLength: Float,
+            entry: EntryInPixel,
+            targetPointIndex: Int?,
+            mode: Mode,
+        ): Int {
+            val screenLength = canvasLength - scrollMax
+            val start = entry.start
+            val end = entry.end
+            val targetPoint = targetPointIndex?.let { entry.points.getOrNull(it) }
+            val target = if (targetPoint != null) {
+                targetPoint - screenLength / 2
+            } else {
+                val center = if (end - start <= screenLength - (2 * screenLength / MIN_SCREEN_RATIO_OFFSET)) {
+                    (start + end) / 2
+                } else {
+                    if (showLeftSide) {
+                        start + screenLength / 2 - screenLength / MIN_SCREEN_RATIO_OFFSET
+                    } else {
+                        end - screenLength / 2 + screenLength / MIN_SCREEN_RATIO_OFFSET
+                    }
+                }
+                when (mode) {
+                    Mode.NORMAL -> center - screenLength / 2
+                    Mode.FORWARD -> start - screenLength / 2
+                }
+            }
+            return target.toInt().coerceAtMost(scrollMax).coerceAtLeast(0)
+        }
     }
 }

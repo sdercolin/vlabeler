@@ -80,6 +80,8 @@ fun Strings.zhHans(): String? = when (this) {
     MenuNavigatePreviousModule -> "上一个子项目"
     MenuNavigateJumpToModule -> "跳转到子项目..."
     MenuNavigateScrollFit -> "滚动至显示当前条目"
+    MenuNavigateScrollFitTarget -> "滚动目标"
+    MenuNavigateScrollFitTargetEntry -> "当前条目"
     MenuTools -> "工具"
     MenuToolsBatchEdit -> "批量编辑"
     MenuToolsBatchEditQuickLaunchManager -> "槽位设置"

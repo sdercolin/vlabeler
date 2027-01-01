@@ -80,6 +80,8 @@ fun Strings.ko(): String? = when (this) {
     MenuNavigatePreviousModule -> "이전 하위 프로젝트로"
     MenuNavigateJumpToModule -> "하위 프로젝트 이동..."
     MenuNavigateScrollFit -> "스크롤을 현재 엔트리에 맞추기"
+    MenuNavigateScrollFitTarget -> "스크롤 대상"
+    MenuNavigateScrollFitTargetEntry -> "현재 엔트리"
     MenuTools -> "도구"
     MenuToolsBatchEdit -> "일괄 편집"
     MenuToolsBatchEditQuickLaunchManager -> "슬롯 설정..."

@@ -51,6 +51,7 @@ data class AppRecord(
     val appVersionLastLaunchedRaw: String? = null,
     val hasCheckedRosettaCompatibleMode: Boolean = false,
     val recentQuickProjectBuilderNames: List<Pair<String, String>> = listOf(),
+    val scrollFitTargetFieldNames: Map<String, String> = mapOf(),
 ) {
     val recentProjectPathsWithDisplayNames
         get() = recentProjects.zip(
@@ -63,6 +64,14 @@ data class AppRecord(
 
     fun setLabelerDisabled(name: String, disabled: Boolean) = copy(
         disabledLabelerNames = if (disabled) disabledLabelerNames + name else disabledLabelerNames - name,
+    )
+
+    fun setScrollFitTargetFieldName(labelerName: String, fieldName: String?) = copy(
+        scrollFitTargetFieldNames = if (fieldName == null) {
+            scrollFitTargetFieldNames - labelerName
+        } else {
+            scrollFitTargetFieldNames + (labelerName to fieldName)
+        },
     )
 
     fun setPluginDisabled(name: String, disabled: Boolean) = copy(

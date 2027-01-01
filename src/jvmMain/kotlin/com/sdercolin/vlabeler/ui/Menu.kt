@@ -510,6 +510,34 @@ fun FrameWindowScope.Menu(
                         shortcut = KeyAction.NavigateScrollFit.getKeyShortCut(),
                         enabled = appState.isEditorActive && appState.isScrollFitEnabled,
                     )
+                    val scrollFitLabelerConf = appState.project?.labelerConf
+                    Menu(string(Strings.MenuNavigateScrollFitTarget), enabled = scrollFitLabelerConf != null) {
+                        if (scrollFitLabelerConf != null) {
+                            val appRecord by appState.appRecordFlow.collectAsState()
+                            val targetFieldName = appRecord.scrollFitTargetFieldNames[scrollFitLabelerConf.name]
+                                ?.takeIf { name -> scrollFitLabelerConf.fields.any { it.name == name } }
+                            CheckboxItem(
+                                string(Strings.MenuNavigateScrollFitTargetEntry),
+                                checked = targetFieldName == null,
+                                onCheckedChange = {
+                                    appState.appRecordStore.update {
+                                        setScrollFitTargetFieldName(scrollFitLabelerConf.name, null)
+                                    }
+                                },
+                            )
+                            scrollFitLabelerConf.fields.forEach { field ->
+                                CheckboxItem(
+                                    field.label.get(),
+                                    checked = targetFieldName == field.name,
+                                    onCheckedChange = {
+                                        appState.appRecordStore.update {
+                                            setScrollFitTargetFieldName(scrollFitLabelerConf.name, field.name)
+                                        }
+                                    },
+                                )
+                            }
+                        }
+                    }
                 }
             }
             Menu(string(Strings.MenuTools), mnemonic = 'T') {

@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -173,6 +174,9 @@ fun MarkerCanvas(
         canvasParams.lengthInPixel,
         horizontalScrollState,
         appState.scrollFitViewModel,
+        appState.appRecordFlow.collectAsState().value.scrollFitTargetFieldNames[state.labelerConf.name]
+            ?.let { name -> state.labelerConf.fields.indexOfFirst { it.name == name } }
+            ?.takeIf { it >= 0 },
     )
     LaunchedEffect(editorState.tool) {
         state.switchTool(editorState.tool)
@@ -991,6 +995,7 @@ private fun LaunchAdjustScrollPosition(
     canvasLength: Float,
     horizontalScrollState: ScrollState,
     scrollFitViewModel: ScrollFitViewModel,
+    targetPointIndex: Int?,
 ) {
     val isLabelOnLeft = appConf.editor.continuousLabelNames.position.left
     LaunchedEffect(
@@ -1000,7 +1005,15 @@ private fun LaunchAdjustScrollPosition(
         currentIndex,
         canvasLength,
         horizontalScrollState.maxValue,
+        targetPointIndex,
     ) {
-        scrollFitViewModel.update(isLabelOnLeft, horizontalScrollState, canvasLength, entriesInPixel, currentIndex)
+        scrollFitViewModel.update(
+            isLabelOnLeft,
+            horizontalScrollState,
+            canvasLength,
+            entriesInPixel,
+            currentIndex,
+            targetPointIndex,
+        )
     }
 }
