@@ -337,7 +337,7 @@
                     "en": "Please enable this action in `Preferences` -> `Editor` -> `Post-editing actions`, and choose `Use settings defined by the labeler` as the trigger.",
                     "zh": "请在`环境设置`->`编辑器`->`编辑后动作`中启用此功能，并选择`使用标注器的设置`为`触发该行为的参数`。",
                     "ja": "`環境設定`->`エディタ`->`編集後アクション`でこの機能を有効にし、`アクションを実行できるパラメータ`では`ラベラーの設定`を選択してください。",
-                    "ko": "활성화하려면 `환경설정` -> `에디터` -> `사전편집 동작`을 누른 후, `라벨러에 의해 정의된 설정 사용`을 선택해 주세요."
+                    "ko": "활성화하려면 `환경설정` -> `에디터` -> `편집 후 동작`을 누른 후, `라벨러에 의해 정의된 설정 사용`을 선택해 주세요."
                 },
                 "defaultValue": "Disable",
                 "options": [
@@ -411,7 +411,7 @@
                     "en": "Please enable this action in `Preferences` -> `Editor` -> `Post-editing actions`, and choose `Use settings defined by the labeler` as the trigger.",
                     "zh": "请在`环境设置`->`编辑器`->`编辑后动作`中启用此功能，并选择`使用标注器的设置`为`触发该行为的参数`。",
                     "ja": "`環境設定`->`エディタ`->`編集後アクション`でこの機能を有効にし、`アクションを実行できるパラメータ`では`ラベラーの設定`を選択してください。",
-                    "ko": "활성화하려면 `환경설정` -> `에디터` -> `사전편집 동작`을 누른 후, `라벨러에 의해 정의된 설정 사용`을 선택해 주세요."
+                    "ko": "활성화하려면 `환경설정` -> `에디터` -> `편집 후 동작`을 누른 후, `라벨러에 의해 정의된 설정 사용`을 선택해 주세요."
                 },
                 "defaultValue": "Any",
                 "options": [
