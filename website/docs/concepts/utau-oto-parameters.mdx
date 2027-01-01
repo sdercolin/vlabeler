@@ -1,0 +1,49 @@
+---
+sidebar_position: 2
+title: UTAU oto parameters
+---
+
+import OtoParameters from '@site/src/components/OtoParameters';
+
+# UTAU oto parameters
+
+An `oto.ini` line tells UTAU which part of a recording to use for an alias, and how to place it on a note. vLabeler
+shows the five numbers of the line as lines on the waveform, so you can set them by dragging instead of typing.
+
+The example below is the alias `a さ` from a VCV voicebank: the end of the vowel `a`, the consonant `s`, and the
+start of the vowel `a`. **Drag the lines** (or focus one and use the arrow keys) and watch how the `oto.ini` line
+and UTAU's behavior change.
+
+<OtoParameters />
+
+## Reading the numbers
+
+```
+_ささすぃさすせさ.wav=a さC4,1353.74,550,-752.71,400,200
+  file name          alias  offset fixed cutoff preu ovl
+```
+
+- **Offset** is measured from the start of the file. All other values are measured from the offset.
+- **Cutoff** is usually negative: `-752.71` means "752.71 ms after the offset". A positive cutoff means "this many
+  ms before the end of the file". vLabeler keeps a positive cutoff as it is until you move the cutoff line; after
+  that, it is exported as a negative value.
+- The line order is `offset, fixed, cutoff, preutterance, overlap`, which is *not* the order they appear on the
+  waveform. This is one of the reasons editing them visually is easier.
+
+## Tips for setting them
+
+- **Preutterance** goes where the vowel starts, because that is what listeners hear as "on the beat".
+  For a CV alias like `か`, that is right after the consonant; for `a さ`, right after the `s`.
+- **Overlap** usually sits between the offset and the preutterance. A short overlap keeps the transition crisp;
+  a longer one makes it smoother.
+- **Fixed** should cover the consonant and the start of the vowel, so the consonant is not stretched on long notes.
+- **Cutoff** should stop before breath noise or the next syllable, but leave enough stable vowel to stretch.
+
+## In the editor
+
+- The lines have the same colors as in this example. The labels shown on the lines depend on your UI language.
+- Dragging the **preutterance** moves all lines together, so you can shift the whole entry to the right place in
+  one go. Hold `Shift` to move only the preutterance. You can change which line moves everything in the labeler
+  settings (**Base for fixed-drag**).
+- You can also hover your cursor and press `Q`/`W`/`E`/`R`/`T` to move the start (offset), overlap, preutterance,
+  fixed and cutoff to the cursor position. See [Keyboard/mouse actions](../editor/key-actions).
