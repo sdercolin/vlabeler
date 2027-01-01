@@ -15,6 +15,7 @@ import com.sdercolin.vlabeler.ui.common.CircularProgress
 import com.sdercolin.vlabeler.ui.common.WarningTextStyle
 import com.sdercolin.vlabeler.ui.dialog.CommonConfirmationDialogAction
 import com.sdercolin.vlabeler.ui.dialog.EmbeddedDialog
+import com.sdercolin.vlabeler.ui.dialog.NewSamplesDialog
 import com.sdercolin.vlabeler.ui.dialog.QuickLaunchManagerDialog
 import com.sdercolin.vlabeler.ui.dialog.ReloadLabelDialog
 import com.sdercolin.vlabeler.ui.dialog.ReloadProjectStructureDialog
@@ -236,6 +237,15 @@ fun App(
                     if (result != null) {
                         appState.applyAllReloadedEntries(args.reloads, result)
                     }
+                },
+            )
+        }
+        appState.newSamplesDialogArgs?.let { newSamples ->
+            NewSamplesDialog(
+                newSamples = newSamples,
+                finish = { action ->
+                    appState.closeNewSamplesDialog()
+                    appState.handleNewSamples(newSamples, action)
                 },
             )
         }

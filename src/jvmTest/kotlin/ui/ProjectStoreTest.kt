@@ -3,7 +3,9 @@ package ui
 import androidx.compose.runtime.mutableStateOf
 import com.sdercolin.vlabeler.env.Log
 import com.sdercolin.vlabeler.exception.InvalidEditedProjectException
+import com.sdercolin.vlabeler.io.NewSamples
 import com.sdercolin.vlabeler.model.AppConf
+import com.sdercolin.vlabeler.model.Entry
 import com.sdercolin.vlabeler.model.Project
 import com.sdercolin.vlabeler.model.SampleInfo
 import com.sdercolin.vlabeler.model.filter.EntryFilter
@@ -12,6 +14,7 @@ import com.sdercolin.vlabeler.ui.AppProgressStateImpl
 import com.sdercolin.vlabeler.ui.AppScreenStateImpl
 import com.sdercolin.vlabeler.ui.AppUnsavedChangesStateImpl
 import com.sdercolin.vlabeler.ui.ProjectStoreImpl
+import com.sdercolin.vlabeler.ui.dialog.NewSamplesAction
 import com.sdercolin.vlabeler.ui.editor.Edition
 import com.sdercolin.vlabeler.ui.editor.ScrollFitViewModel
 import kotlinx.coroutines.CoroutineScope
@@ -891,6 +894,61 @@ class ProjectStoreTest {
         assertFailsWith<IllegalStateException> {
             runBlocking { store.withExporting { error("boom") } }
         }
+    }
+
+    /* endregion */
+
+    /* region new samples */
+
+    @Test
+    fun `handleNewSamples Add creates default entries in one undoable step`() {
+        val store = createStoreWithProject()
+        val dir = baseProject.rootSampleDirectory.resolve("C4")
+        val before = store.requireProject().modules.first { it.name == "C4" }.entries
+        val files = listOf(dir.resolve("_u_ku.wav"), dir.resolve("_e_ke.wav"))
+
+        store.handleNewSamples(listOf(NewSamples(dir, "C4", files)), NewSamplesAction.Add)
+
+        val after = store.requireProject().modules.first { it.name == "C4" }.entries
+        assertEquals(before, after.dropLast(2))
+        assertEquals(listOf("_u_ku.wav", "_e_ke.wav"), after.takeLast(2).map { it.sample })
+        store.undo()
+        assertEquals(before, store.requireProject().modules.first { it.name == "C4" }.entries)
+    }
+
+    @Test
+    fun `handleNewSamples Add skips missing modules and samples that already have entries`() {
+        val store = createStoreWithProject()
+        val dir = baseProject.rootSampleDirectory.resolve("C4")
+        val before = store.requireProject().modules.first { it.name == "C4" }.entries
+        val newSamples = listOf(
+            NewSamples(dir, "C4", listOf(dir.resolve("_a_ka.wav"), dir.resolve("_u_ku.wav"))),
+            NewSamples(baseProject.rootSampleDirectory.resolve("gone"), "gone", listOf(dir.resolve("x.wav"))),
+        )
+
+        store.handleNewSamples(newSamples, NewSamplesAction.Add)
+
+        val after = store.requireProject().modules.first { it.name == "C4" }.entries
+        assertEquals(before + Entry.fromDefaultValues("_u_ku.wav", baseProject.labelerConf), after)
+    }
+
+    @Test
+    fun `handleNewSamples Ignore leaves the project unchanged`() {
+        val store = createStoreWithProject()
+        val dir = baseProject.rootSampleDirectory.resolve("C4")
+        val before = store.requireProject()
+
+        store.handleNewSamples(
+            listOf(NewSamples(dir, "C4", listOf(dir.resolve("x.wav")))),
+            NewSamplesAction.Ignore,
+        )
+        store.handleNewSamples(
+            listOf(NewSamples(dir, "C4", listOf(dir.resolve("y.wav")))),
+            NewSamplesAction.IgnoreInSession,
+        )
+
+        assertEquals(before, store.requireProject())
+        assertFalse(store.canUndo)
     }
 
     /* endregion */

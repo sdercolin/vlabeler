@@ -28,3 +28,9 @@ available for labelers that construct subprojects, such as the UTAU singer label
 - New subprojects are added in the same way as when the project was created
 - Existing subprojects keep their contents; only their sample directory and label file paths are updated if changed
 - Subprojects that are no longer found are kept, unless you check them for removal in the confirmation dialog
+
+While a project is open, vLabeler also watches the sample directories. When new sample files are added, it asks
+whether to generate default entries for them. This works for labelers that support it, such as the built-in
+UTAU labelers. Files added while the project is closed are not detected; use
+`Reload Project Structure...` or the sample list for them. You can turn this off in `Settings` > `Preferences...` >
+`Auto reload` > `Detect new sample files`.

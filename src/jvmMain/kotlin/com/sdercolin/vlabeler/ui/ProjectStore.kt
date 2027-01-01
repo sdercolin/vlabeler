@@ -9,11 +9,16 @@ import com.sdercolin.vlabeler.exception.ProjectUpdateOnSampleException
 import com.sdercolin.vlabeler.exception.PropertySetterRuntimeException
 import com.sdercolin.vlabeler.exception.PropertySetterUnexpectedRuntimeException
 import com.sdercolin.vlabeler.io.ModuleLabelReload
+import com.sdercolin.vlabeler.io.NewSamples
 import com.sdercolin.vlabeler.io.ProjectStructureReload
+import com.sdercolin.vlabeler.io.Sample
 import com.sdercolin.vlabeler.io.applyStructureReload
 import com.sdercolin.vlabeler.io.autoSaveTemporaryProjectFile
 import com.sdercolin.vlabeler.io.exportProject
 import com.sdercolin.vlabeler.io.exportProjectModule
+import com.sdercolin.vlabeler.io.findNewSamples
+import com.sdercolin.vlabeler.io.getSampleDirectoriesWithModuleNames
+import com.sdercolin.vlabeler.io.listCurrentSampleFiles
 import com.sdercolin.vlabeler.io.loadProjectStructureReload
 import com.sdercolin.vlabeler.io.reloadEntriesFromLabelFile
 import com.sdercolin.vlabeler.io.saveProjectFile
@@ -25,6 +30,7 @@ import com.sdercolin.vlabeler.model.ProjectHistory
 import com.sdercolin.vlabeler.model.SampleInfo
 import com.sdercolin.vlabeler.model.filter.EntryFilter
 import com.sdercolin.vlabeler.ui.dialog.CommonConfirmationDialogAction
+import com.sdercolin.vlabeler.ui.dialog.NewSamplesAction
 import com.sdercolin.vlabeler.ui.dialog.ReloadLabelConfigs
 import com.sdercolin.vlabeler.ui.dialog.ReloadLabelDialogArgs
 import com.sdercolin.vlabeler.ui.editor.Edition
@@ -173,6 +179,14 @@ interface ProjectStore {
     fun reloadProjectStructure()
     fun canReloadProjectStructure(): Boolean
     fun applyProjectStructureReload(reload: ProjectStructureReload, removedModuleNames: Set<String>)
+
+    /**
+     * Watches the sample directories of the project and asks the user what to do with newly added sample files.
+     * Sample files that exist when the watching starts are not reported.
+     */
+    fun startWatchingNewSamples()
+    fun stopWatchingNewSamples()
+    fun handleNewSamples(newSamples: List<NewSamples>, action: NewSamplesAction)
 
     suspend fun withExporting(onSuccess: suspend () -> File)
     fun updateEntryFilter(updater: EntryFilter.() -> EntryFilter?)
@@ -962,6 +976,65 @@ class ProjectStoreImpl(
         editProject { applyStructureReload(reload, removedModuleNames) }
     }
 
+    private var newSampleWatchers: List<FileChangeDetection> = listOf()
+    private var knownSampleFiles: Set<File> = setOf()
+    private var isWatchingNewSamplesDisabledInSession = false
+
+    override fun startWatchingNewSamples() {
+        stopWatchingNewSamples()
+        val project = project ?: return
+        if (!appConf.value.autoReload.watchNewSamples || isWatchingNewSamplesDisabledInSession) return
+        if (!project.labelerConf.allowNewSampleDetection) return
+        knownSampleFiles = project.listCurrentSampleFiles()
+        newSampleWatchers = project.getSampleDirectoriesWithModuleNames().keys.map { directory ->
+            FileChangeDetection(
+                directory = directory,
+                filter = { it.extension in Sample.acceptableSampleFileExtensions },
+                callback = { _, _ ->
+                    // wait for the rest of a batch (e.g. copying a folder) so that it is reported in one dialog
+                    delay(NEW_SAMPLE_DETECTION_DELAY_MS)
+                    detectNewSamples()
+                },
+            ).apply { startIn(scope) }
+        }
+    }
+
+    private suspend fun detectNewSamples() {
+        val project = project ?: return
+        val found = withContext(Dispatchers.IO) { project.findNewSamples(knownSampleFiles) }
+        if (found.isEmpty()) return
+        knownSampleFiles = knownSampleFiles + found.flatMap { it.sampleFiles }
+        dialogState?.openNewSamplesDialog(found)
+    }
+
+    override fun stopWatchingNewSamples() {
+        newSampleWatchers.forEach { it.dispose() }
+        newSampleWatchers = listOf()
+    }
+
+    override fun handleNewSamples(newSamples: List<NewSamples>, action: NewSamplesAction) {
+        when (action) {
+            // the project may have changed while the dialog was shown, so skip modules that are gone and samples that
+            // got entries in the meantime
+            NewSamplesAction.Add -> editProject {
+                newSamples.fold(this) { project, samples ->
+                    val module = project.modules.find { it.name == samples.moduleName } ?: return@fold project
+                    val sampleNames = samples.sampleFiles.map { it.name }
+                        .filter { name -> module.entries.none { it.sample.equalsAsFileName(name) } }
+                    if (sampleNames.isEmpty()) return@fold project
+                    project.updateModule(module.name) {
+                        copy(entries = entries + sampleNames.map { Entry.fromDefaultValues(it, project.labelerConf) })
+                    }
+                }
+            }
+            NewSamplesAction.Ignore -> Unit
+            NewSamplesAction.IgnoreInSession -> {
+                isWatchingNewSamplesDisabledInSession = true
+                stopWatchingNewSamples()
+            }
+        }
+    }
+
     private var fileChangeDetection: FileChangeDetection? = null
     private var isExporting: Boolean = false
     private var cachedFileHashMap = mutableMapOf<String, String>()
@@ -1039,3 +1112,5 @@ class ProjectStoreImpl(
 private fun List<Edition>.toSortedIndexedEntries(): List<IndexedEntry> =
     associate { it.index to it.toIndexedEntry() }
         .values.sortedBy { it.index }
+
+private const val NEW_SAMPLE_DETECTION_DELAY_MS = 1000L

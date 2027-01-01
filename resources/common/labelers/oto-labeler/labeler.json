@@ -1,9 +1,10 @@
 {
     "name": "oto-plus.default",
-    "version": 30,
+    "version": 31,
     "serialVersion": 2,
     "singleFile": false,
     "extension": "ini",
+    "allowNewSampleDetection": true,
     "defaultInputFilePath": "oto.ini",
     "displayedName": {
         "en": "UTAU oto labeler",

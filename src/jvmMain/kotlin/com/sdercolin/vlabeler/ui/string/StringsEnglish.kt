@@ -637,6 +637,9 @@ fun Strings.en(): String = when (this) {
     PreferencesAutoReloadBehaviorAskWithDetails -> "Ask with details"
     PreferencesAutoReloadBehaviorAsk -> "Ask Yes/No"
     PreferencesAutoReloadBehaviorAuto -> "Auto"
+    PreferencesAutoReloadWatchNewSamples -> "Detect new sample files"
+    PreferencesAutoReloadWatchNewSamplesDescription ->
+        "Ask what to do when new sample files are added to the sample directories of the opened project."
     PreferencesHistory -> "Edit history"
     PreferencesHistoryDescription -> "Customize the behavior about edit history (undo/redo)."
     PreferencesHistoryMaxSize -> "Maximum retained size"
@@ -855,6 +858,11 @@ fun Strings.en(): String = when (this) {
     ReloadProjectStructureDialogPathChanged -> "Subprojects with changed paths (%d)"
     ReloadProjectStructureDialogMissing -> "Subprojects no longer found (%d)"
     ReloadProjectStructureDialogMissingNotice -> "These subprojects are kept unless checked for removal."
+    NewSamplesDialogTitle -> "New sample files detected"
+    NewSamplesDialogGroupTitle -> "%s (%d)"
+    NewSamplesDialogCreateDefaultEntries -> "Generate Default Entries"
+    NewSamplesDialogIgnore -> "Ignore"
+    NewSamplesDialogIgnoreInSession -> "Ignore (don't ask again until restart)"
     ReloadLabelDialogModuleNameTemplate -> "Subproject: %s"
     ReloadLabelDialogShowUnchanged -> "Show unchanged"
     ReloadLabelDialogNotice ->

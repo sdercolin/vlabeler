@@ -739,6 +739,7 @@ data class AppConf(
     @Immutable
     data class AutoReload(
         val behavior: Behavior = DEFAULT_BEHAVIOR,
+        val watchNewSamples: Boolean = DEFAULT_WATCH_NEW_SAMPLES,
     ) {
 
         /**
@@ -771,6 +772,7 @@ data class AppConf(
 
         companion object {
             val DEFAULT_BEHAVIOR = Behavior.Ask
+            const val DEFAULT_WATCH_NEW_SAMPLES = true
         }
     }
 
