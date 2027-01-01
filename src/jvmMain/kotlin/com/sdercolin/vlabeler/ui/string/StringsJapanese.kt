@@ -80,6 +80,8 @@ fun Strings.ja(): String? = when (this) {
     MenuNavigatePreviousModule -> "前のサブプロジェクト"
     MenuNavigateJumpToModule -> "サブプロジェクトに移動..."
     MenuNavigateScrollFit -> "このエントリを中央に表示"
+    MenuNavigateScrollFitTarget -> "中央に表示する位置"
+    MenuNavigateScrollFitTargetEntry -> "エントリ全体"
     MenuTools -> "ツール"
     MenuToolsBatchEdit -> "一括編集"
     MenuToolsBatchEditQuickLaunchManager -> "スロットの設定..."

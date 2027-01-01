@@ -510,6 +510,41 @@ fun FrameWindowScope.Menu(
                         shortcut = KeyAction.NavigateScrollFit.getKeyShortCut(),
                         enabled = appState.isEditorActive && appState.isScrollFitEnabled,
                     )
+                    val scrollFitLabelerConf = appState.project?.labelerConf
+                    Menu(
+                        string(Strings.MenuNavigateScrollFitTarget),
+                        enabled = scrollFitLabelerConf?.fields?.isNotEmpty() == true,
+                    ) {
+                        if (scrollFitLabelerConf != null) {
+                            val appRecord by appState.appRecordFlow.collectAsState()
+                            val targetFieldName = appRecord.scrollFitTargetFieldNames[scrollFitLabelerConf.name]
+                                ?.takeIf { name -> scrollFitLabelerConf.fields.any { it.name == name } }
+                            CheckboxItem(
+                                string(Strings.MenuNavigateScrollFitTargetEntry),
+                                checked = targetFieldName == null,
+                                onCheckedChange = {
+                                    appState.appRecordStore.update {
+                                        setScrollFitTargetFieldName(scrollFitLabelerConf.name, null)
+                                    }
+                                },
+                            )
+                            scrollFitLabelerConf.fields.forEach { field ->
+                                // Fields only have short labels; a property with the same name carries the full name
+                                val fieldDisplayName = scrollFitLabelerConf.properties
+                                    .find { it.name == field.name }?.displayedName?.get()
+                                    ?: field.label.get()
+                                CheckboxItem(
+                                    fieldDisplayName,
+                                    checked = targetFieldName == field.name,
+                                    onCheckedChange = {
+                                        appState.appRecordStore.update {
+                                            setScrollFitTargetFieldName(scrollFitLabelerConf.name, field.name)
+                                        }
+                                    },
+                                )
+                            }
+                        }
+                    }
                 }
             }
             Menu(string(Strings.MenuTools), mnemonic = 'T') {

@@ -79,6 +79,8 @@ enum class Strings {
     MenuNavigateJumpToEntry,
     MenuNavigateJumpToModule,
     MenuNavigateScrollFit,
+    MenuNavigateScrollFitTarget,
+    MenuNavigateScrollFitTargetEntry,
     MenuTools,
     MenuToolsBatchEdit,
     MenuToolsBatchEditQuickLaunchManager,

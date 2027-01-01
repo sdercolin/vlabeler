@@ -79,6 +79,8 @@ fun Strings.en(): String = when (this) {
     MenuNavigatePreviousModule -> "Go to Previous Subproject"
     MenuNavigateJumpToModule -> "Go to Subproject..."
     MenuNavigateScrollFit -> "Scroll to Show the Current Entry"
+    MenuNavigateScrollFitTarget -> "Center On"
+    MenuNavigateScrollFitTargetEntry -> "Whole Entry"
     MenuTools -> "Tools"
     MenuToolsBatchEdit -> "Batch Edit"
     MenuToolsBatchEditQuickLaunchManager -> "Slot Settings..."
